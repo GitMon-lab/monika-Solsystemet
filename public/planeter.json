@@ -1,0 +1,10 @@
+[
+  {"id": 1, "namn": "Merkurius", "typ": "sten", "diameterKm": 4879, "avstandMkm": 57.9, "farg": "#b5b0a8", "farg2": "#6d6a64", "fakta": "Solsystemets minsta planet och den som ligger närmast solen."},
+  {"id": 2, "namn": "Venus", "typ": "sten", "diameterKm": 12104, "avstandMkm": 108.2, "farg": "#f0cf8a", "farg2": "#b97f2e", "fakta": "Varmast av alla planeter, tack vare en tjock atmosfär av koldioxid."},
+  {"id": 3, "namn": "Jorden", "typ": "sten", "diameterKm": 12756, "avstandMkm": 149.6, "farg": "#5aa9f0", "farg2": "#1f5f3a", "fakta": "Den enda plats vi vet om där det finns liv."},
+  {"id": 4, "namn": "Mars", "typ": "sten", "diameterKm": 6792, "avstandMkm": 227.9, "farg": "#e0764a", "farg2": "#8a3519", "fakta": "Kallas den röda planeten eftersom marken innehåller järnoxid, alltså rost."},
+  {"id": 5, "namn": "Jupiter", "typ": "gas", "diameterKm": 142984, "avstandMkm": 778.5, "farg": "#e0b07a", "farg2": "#9c5f35", "fakta": "Störst av alla planeter. Stora röda fläcken är en storm som har pågått i flera hundra år."},
+  {"id": 6, "namn": "Saturnus", "typ": "gas", "diameterKm": 120536, "avstandMkm": 1434, "farg": "#ead9a0", "farg2": "#b39a5c", "ring": true, "fakta": "Känd för sina ringar av is och sten. Den har lägre densitet än vatten och skulle alltså flyta i ett tillräckligt stort badkar."},
+  {"id": 7, "namn": "Uranus", "typ": "is", "diameterKm": 51118, "avstandMkm": 2871, "farg": "#a6ecef", "farg2": "#4fa9b8", "fakta": "Roterar på sidan: axeln lutar nästan 98 grader."},
+  {"id": 8, "namn": "Neptunus", "typ": "is", "diameterKm": 49528, "avstandMkm": 4495, "farg": "#5b7df0", "farg2": "#26358f", "fakta": "Längst bort från solen och med några av de snabbaste vindarna i solsystemet."}
+]

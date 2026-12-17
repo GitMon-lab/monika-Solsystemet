@@ -1,0 +1,11 @@
+.badge {
+  align-self: flex-start; /* behåller sin naturliga bredd i kortets kolumn */
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.sten { background: #3b2f26; color: #f0b98a; }
+.gas  { background: #3b3320; color: #f2d27a; }
+.is   { background: #1d3a45; color: #8fe3ee; }
