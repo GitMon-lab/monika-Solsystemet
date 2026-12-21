@@ -4,15 +4,17 @@ import Layout from './components/Layout.tsx' // sidans ram
 import Filter from './components/Filter.tsx' // sökfält och typ
 import PlanetKort from './components/PlanetKort.tsx' // ett kort per planet
 import { hamtaPlaneter } from './api/planeter.ts' // hämtar planeterna från /planeter.json
-import { filtreraPlaneter, togglaVal } from './utils/planeter.ts' // våra rena hjälpfunktioner
+import { filtreraPlaneter } from './utils/planeter.ts' // våra rena hjälpfunktioner
 import type { Hamtning } from './types.ts' // typen för de tre hämtningslägena
-import { useLocalStorage } from './hooks/useLocalStorage.ts'
+import { useResa } from './context/ResaContext.tsx'
 
 export default function App() {
     // appens rot-komponent. main.tsx ritar den
     // STATE = värden som React kommer ihåg mellan renderingar. När de ändras ritas sidan om.
     //const [valda, setValda] = useState<number[]>([]) // id:n på planeter i användarens resa (börjar tom)
-    const [valda, setValda] = useLocalStorage<number[]>('valda', [])
+    //const [valda, setValda] = useLocalStorage<number[]>('valda', [])
+    const { valda, toggla } = useResa() //resan och funktion ändrar denna
+
     const [sok, setSok] = useState('') // texten i sökfältet (börjar tom)
     const [typ, setTyp] = useState('alla') // vald planettyp (börjar som "alla")
     // Ett enda state för hela hämtningen: laddar, fel eller klar (med data). Börjar som "laddar".
@@ -32,11 +34,6 @@ export default function App() {
     useEffect(() => {
         hamta() // hämta planeterna
     }, []) // tom lista [] = kör bara en gång, efter första renderingen
-
-    function hanteraToggle(id: number) {
-        // klick på ett korts knapp
-        setValda(togglaVal(valda, id)) // spara en NY lista, aldrig push på den gamla
-    }
 
     // Tre lägen = tre tidiga returns. Efter dem vet TypeScript att hamtning.planeter finns.
     function innehall() {
@@ -87,7 +84,7 @@ export default function App() {
                                 key={p.id}
                                 planet={p}
                                 vald={valda.includes(p.id)}
-                                onToggleVald={hanteraToggle}
+                                onToggleVald={toggla}
                             />
                         ))}
                     </div>
@@ -97,5 +94,5 @@ export default function App() {
     }
 
     // Layout ritar sidans ram. Vi skickar ner antalet valda planeter och ritar innehållet efter läge
-    return <Layout antalValda={valda.length}>{innehall()}</Layout>
+    return <Layout>{innehall()}</Layout>
 }
