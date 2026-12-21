@@ -6,11 +6,13 @@ import PlanetKort from './components/PlanetKort.tsx' // ett kort per planet
 import { hamtaPlaneter } from './api/planeter.ts' // hämtar planeterna från /planeter.json
 import { filtreraPlaneter, togglaVal } from './utils/planeter.ts' // våra rena hjälpfunktioner
 import type { Hamtning } from './types.ts' // typen för de tre hämtningslägena
+import { useLocalStorage } from './hooks/useLocalStorage.ts'
 
 export default function App() {
     // appens rot-komponent. main.tsx ritar den
     // STATE = värden som React kommer ihåg mellan renderingar. När de ändras ritas sidan om.
-    const [valda, setValda] = useState<number[]>([]) // id:n på planeter i användarens resa (börjar tom)
+    //const [valda, setValda] = useState<number[]>([]) // id:n på planeter i användarens resa (börjar tom)
+    const [valda, setValda] = useLocalStorage<number[]>('valda', [])
     const [sok, setSok] = useState('') // texten i sökfältet (börjar tom)
     const [typ, setTyp] = useState('alla') // vald planettyp (börjar som "alla")
     // Ett enda state för hela hämtningen: laddar, fel eller klar (med data). Börjar som "laddar".
