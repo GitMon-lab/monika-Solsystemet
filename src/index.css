@@ -150,3 +150,83 @@ h3 {
     border-radius: 8px;
     cursor: pointer;
 }
+
+/* ---------- Navigation och sidor (steg 10) ---------- */
+.header a {
+    color: inherit;
+    text-decoration: none;
+}
+.nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+.nav a {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    color: var(--dimmad);
+}
+.nav a:hover {
+    color: var(--text);
+}
+.nav a.active {
+    color: var(--rymd);
+    background: var(--accent);
+    font-weight: 600;
+}
+.header .rese-raknare.active {
+    border-color: var(--accent);
+}
+.main a {
+    color: var(--accent);
+}
+h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+h3 a:hover {
+    color: var(--accent);
+}
+
+.detalj {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 1px solid var(--kant);
+    border-radius: 12px;
+    background: rgba(21, 28, 61, 0.9);
+}
+.detalj p {
+    margin: 0;
+}
+
+.resa-lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+.resa-lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--kant);
+    border-radius: 10px;
+    background: var(--rymd-ljus);
+}
+.resa-lista button {
+    padding: 0.3rem 0.8rem;
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--kant);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.resa-lista button:hover {
+    border-color: var(--fel);
+}

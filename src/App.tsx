@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.tsx'
 import PlanetLista from './pages/PlanetLista.tsx'
-
+import PlanetSida from './pages/PlanetSida.tsx'
 import IngenSida from './pages/IngenSida.tsx'
 import { hamtaPlaneter } from './api/planeter.ts'
 import type { Hamtning } from './types.ts'
@@ -44,6 +44,10 @@ export default function App() {
         return (
             <Routes>
                 <Route path="/" element={<PlanetLista planeter={planeter} />} />
+                <Route
+                    path="/planet/:id"
+                    element={<PlanetSida planeter={planeter} />}
+                />
 
                 <Route path="*" element={<IngenSida />} />
             </Routes>
